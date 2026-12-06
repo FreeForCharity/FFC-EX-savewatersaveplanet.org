@@ -1,4 +1,5 @@
 import React from 'react'
+import { DONATE_URL } from '@/lib/donate'
 
 // The original had a WordPress contact form here. A static site cannot run that form,
 // so the same card now opens an email to the project's published address.
@@ -28,6 +29,18 @@ const GetInTouch: React.FC = () => {
             className="inline-block bg-[color:var(--sw-slate)] hover:bg-[color:var(--sw-navy)] text-white font-bold uppercase tracking-[0.3em] text-sm px-8 py-4 transition-colors"
           >
             Email Us
+          </a>
+          <p className="text-base mt-12 mb-6">
+            Want to help? This website is supported by Free For Charity, a 501(c)(3) nonprofit that
+            builds free websites for charities and community projects like this one.
+          </p>
+          <a
+            href={DONATE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block bg-[color:var(--sw-orange)] hover:brightness-95 text-[color:var(--sw-navy)] font-bold uppercase tracking-[0.3em] text-sm px-8 py-4 transition"
+          >
+            Donate
           </a>
         </div>
       </div>

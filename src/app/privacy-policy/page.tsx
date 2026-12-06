@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy-policy' },
@@ -36,10 +37,19 @@ export default function PrivacyPolicy() {
 
         <h2>Cookies</h2>
         <p>
-          This site does not set tracking cookies. The YouTube video on the home page is embedded in
-          YouTube&apos;s privacy-enhanced mode (youtube-nocookie.com); YouTube may set its own
-          cookies if you play it. Links you click through may also set cookies on the destination
-          site -- those are governed by the destination&apos;s privacy policy.
+          This site does not set tracking cookies. The YouTube video on the home page loads only if
+          you accept cookies in the banner, because YouTube may set its own cookies. Your choice is
+          remembered in your browser&apos;s local storage. Links you click through may also set
+          cookies on the destination site. See our <Link href="/cookie-policy">Cookie Policy</Link>{' '}
+          for details.
+        </p>
+
+        <h2>Donations</h2>
+        <p>
+          Donate links go to a Zeffy donation form for Free For Charity, which supports this
+          website. We don&apos;t receive or store your payment details. Zeffy and Free For Charity
+          handle your donation under their own privacy policies; see our{' '}
+          <Link href="/donation-policy">Donation Policy</Link>.
         </p>
 
         <h2>Hosting and analytics</h2>

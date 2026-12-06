@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import Header from './../components/header'
 import Footer from './../components/footer'
+import CookieConsent from './../components/cookie-consent'
 import { openSans, notoSerif, ibmPlexSans } from '@/lib/fonts'
 
 // Get basePath for GitHub Pages deployment
@@ -97,6 +98,7 @@ export default function RootLayout({
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   )

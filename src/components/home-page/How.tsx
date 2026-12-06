@@ -1,5 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
+import YouTubeEmbed from './YouTubeEmbed'
 
 // "How?" with the project's YouTube video, as on the original home page.
 const How: React.FC = () => {
@@ -7,14 +8,7 @@ const How: React.FC = () => {
     <section id="how" className="py-16 md:py-24 bg-white">
       <div className="sw-container grid md:grid-cols-2 gap-10 items-center">
         <div className="relative w-full aspect-video shadow-lg">
-          <iframe
-            className="absolute inset-0 w-full h-full"
-            src="https://www.youtube-nocookie.com/embed/mY22ZBt2Fs0"
-            title="How to make a deep-watering irrigation pipe (YouTube)"
-            loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
+          <YouTubeEmbed />
         </div>
         <div>
           <h2 className="text-3xl text-center mb-8">How?</h2>
