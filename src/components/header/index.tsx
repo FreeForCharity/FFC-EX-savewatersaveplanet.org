@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { FiMenu } from 'react-icons/fi'
 import { RxCross2 } from 'react-icons/rx'
 import { assetPath } from '@/lib/assetPath'
+import { DONATE_URL } from '@/lib/donate'
 
 interface MenuItem {
   label: string
@@ -67,6 +68,16 @@ const Header: React.FC = () => {
                 </Link>
               </li>
             ))}
+            <li>
+              <a
+                href={DONATE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-2 block px-4 py-2 text-sm font-bold uppercase tracking-wider bg-[color:var(--sw-orange)] text-[color:var(--sw-navy)] hover:brightness-95 rounded-md"
+              >
+                Donate
+              </a>
+            </li>
           </ul>
         </nav>
 
@@ -98,6 +109,17 @@ const Header: React.FC = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href={DONATE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleLinkClick}
+                  className="block px-3 py-2 rounded-lg text-base font-bold bg-[color:var(--sw-orange)] text-[color:var(--sw-navy)]"
+                >
+                  Donate
+                </a>
+              </li>
             </ul>
           </div>
         </div>

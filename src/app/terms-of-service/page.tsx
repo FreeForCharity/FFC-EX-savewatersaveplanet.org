@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/terms-of-service' },
@@ -42,8 +43,9 @@ export default function TermsOfService() {
 
         <h2>External links</h2>
         <p>
-          We link to product pages, a Google Slides tutorial and a YouTube video for your
-          convenience. Those sites have their own terms and privacy policies.
+          We link to product pages, a Google Slides tutorial, a YouTube video and a Zeffy donation
+          form for Free For Charity. Those sites have their own terms and privacy policies.
+          Donations are covered by our <Link href="/donation-policy">Donation Policy</Link>.
         </p>
 
         <h2>Changes</h2>

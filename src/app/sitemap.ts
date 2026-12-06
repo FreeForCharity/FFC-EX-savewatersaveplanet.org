@@ -13,6 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/watering-your-tree',
     '/privacy-policy',
     '/terms-of-service',
+    '/cookie-policy',
+    '/donation-policy',
+    '/vulnerability-disclosure-policy',
+    '/security-acknowledgements',
   ]
   return routes.map((route, idx) => ({
     url: `${baseUrl}${route || '/'}`,
