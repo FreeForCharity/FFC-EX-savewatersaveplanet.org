@@ -28,7 +28,7 @@ describe('Footer component', () => {
     expect(screen.getByText('Get in Touch')).toBeInTheDocument()
   })
 
-  it('should have social media links', () => {
+  it('should have links', () => {
     render(<Footer />)
     const links = screen.getAllByRole('link')
     expect(links.length).toBeGreaterThan(0)
