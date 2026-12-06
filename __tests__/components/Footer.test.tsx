@@ -47,6 +47,26 @@ describe('Footer component', () => {
     expect(emailLink).toBeDefined()
   })
 
+  it('should link every policy page', () => {
+    render(<Footer />)
+    const hrefs = screen.getAllByRole('link').map((l) => l.getAttribute('href') || '')
+    for (const path of ['/privacy-policy', '/cookie-policy', '/terms-of-service']) {
+      expect(hrefs).toContain(path)
+    }
+    expect(hrefs.some((h) => h.includes('free-for-charity-donation-policy'))).toBe(true)
+  })
+
+  it('should link to the Free For Charity donation form', () => {
+    render(<Footer />)
+    const donate = screen.getByRole('link', { name: /Donate to Free For Charity/i })
+    expect(donate.getAttribute('href')).toContain('zeffy.com')
+  })
+
+  it('should offer a Cookie Preferences button', () => {
+    render(<Footer />)
+    expect(screen.getByRole('button', { name: /Cookie Preferences/i })).toBeInTheDocument()
+  })
+
   it('should not have accessibility violations', async () => {
     const { container } = render(<Footer />)
     const results = await axe(container)

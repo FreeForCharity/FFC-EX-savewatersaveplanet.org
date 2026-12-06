@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy-policy' },
@@ -36,10 +37,32 @@ export default function PrivacyPolicy() {
 
         <h2>Cookies</h2>
         <p>
-          This site does not set tracking cookies. The YouTube video on the home page is embedded in
-          YouTube&apos;s privacy-enhanced mode (youtube-nocookie.com); YouTube may set its own
-          cookies if you play it. Links you click through may also set cookies on the destination
-          site -- those are governed by the destination&apos;s privacy policy.
+          This site does not set tracking cookies. It remembers your cookie choice in your
+          browser&apos;s local storage so the cookie notice doesn&apos;t keep reappearing. The
+          YouTube video on the home page is embedded in YouTube&apos;s privacy-enhanced mode
+          (youtube-nocookie.com); YouTube may set its own cookies if you play it. Links you click
+          through may also set cookies on the destination site -- those are governed by the
+          destination&apos;s privacy policy. See our{' '}
+          <Link href="/cookie-policy">Cookie Policy</Link> for details.
+        </p>
+
+        <h2>Donations</h2>
+        <p>
+          The &ldquo;Donate&rdquo; links on this site go to a donation form run by{' '}
+          <a href="https://freeforcharity.org" target="_blank" rel="noopener noreferrer">
+            Free For Charity
+          </a>{' '}
+          on Zeffy, a donation platform. Gifts go to Free For Charity, which builds and hosts this
+          website at no cost. Any information you enter there is collected by Zeffy and Free For
+          Charity under their own privacy policies, and the{' '}
+          <a
+            href="https://freeforcharity.org/free-for-charity-donation-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Free For Charity Donation Policy
+          </a>{' '}
+          applies.
         </p>
 
         <h2>Hosting and analytics</h2>

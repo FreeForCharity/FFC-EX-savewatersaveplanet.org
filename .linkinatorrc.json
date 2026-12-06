@@ -6,6 +6,7 @@
     "^https://twitter.com/.*",
     "^https://www.facebook.com/.*",
     "^https://forms.monday.com/.*",
+    "^https://www.zeffy.com/.*",
     "^mailto:.*",
     "^tel:.*"
   ],

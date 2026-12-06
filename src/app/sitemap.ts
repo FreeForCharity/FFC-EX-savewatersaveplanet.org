@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/how-to-make-your-own',
     '/watering-your-tree',
     '/privacy-policy',
+    '/cookie-policy',
     '/terms-of-service',
   ]
   return routes.map((route, idx) => ({
