@@ -59,7 +59,7 @@ const Footer: React.FC = () => {
 
       <div className="border-t border-white/10 py-6 text-center text-sm text-white/80">
         <p>
-          &copy; {currentYear} Saving Water Saves the Planet. A project of{' '}
+          &copy; {currentYear} Saving Water Saves the Planet. Website supported by{' '}
           <Link
             href="https://freeforcharity.org"
             target="_blank"
