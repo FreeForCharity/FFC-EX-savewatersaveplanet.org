@@ -2,7 +2,7 @@
   "name": "Saving Water Saves the Planet",
   "short_name": "Save Water",
   "icons": [{ "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" }],
-  "theme_color": "#0e7490",
+  "theme_color": "#151f33",
   "background_color": "#ffffff",
   "display": "standalone"
 }

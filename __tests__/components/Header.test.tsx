@@ -25,9 +25,9 @@ describe('Header component', () => {
     expect(screen.getByText('Home')).toBeInTheDocument()
   })
 
-  it('should display About navigation link', () => {
+  it('should display About Us navigation link', () => {
     render(<Header />)
-    expect(screen.getByText('About')).toBeInTheDocument()
+    expect(screen.getByText('About Us')).toBeInTheDocument()
   })
 
   it('should display the DIY guide link', () => {

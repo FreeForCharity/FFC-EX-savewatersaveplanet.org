@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/privacy-policy' },
   title: 'Privacy Policy',
   description: 'Privacy Policy for the Saving Water Saves the Planet website.',
 }
@@ -14,7 +15,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="text-sm text-[color:var(--sw-muted)]">
-            <em>Last updated: May 2026</em>
+            <em>Last updated: December 2026</em>
           </p>
         </div>
       </header>
@@ -35,9 +36,10 @@ export default function PrivacyPolicy() {
 
         <h2>Cookies</h2>
         <p>
-          This site does not set tracking cookies. Some third-party embeds (for example, social
-          media links you click through) may set their own cookies on the destination site -- those
-          are governed by the destination&apos;s privacy policy.
+          This site does not set tracking cookies. The YouTube video on the home page is embedded in
+          YouTube&apos;s privacy-enhanced mode (youtube-nocookie.com); YouTube may set its own
+          cookies if you play it. Links you click through may also set cookies on the destination
+          site -- those are governed by the destination&apos;s privacy policy.
         </p>
 
         <h2>Hosting and analytics</h2>

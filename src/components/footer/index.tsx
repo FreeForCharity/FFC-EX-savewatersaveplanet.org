@@ -3,29 +3,9 @@
 import React from 'react'
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
-import { FaFacebookF, FaInstagram } from 'react-icons/fa'
-import { FaXTwitter } from 'react-icons/fa6'
 
 const Footer: React.FC = () => {
   const currentYear = React.useMemo(() => new Date().getFullYear(), [])
-
-  const socialLinks = [
-    {
-      icon: FaFacebookF,
-      href: 'https://www.facebook.com/savewatersaveplanet',
-      label: 'Facebook',
-    },
-    {
-      icon: FaXTwitter,
-      href: 'https://x.com/savewatersaveplanet',
-      label: 'X (Twitter)',
-    },
-    {
-      icon: FaInstagram,
-      href: 'https://www.instagram.com/savewatersaveplanet',
-      label: 'Instagram',
-    },
-  ]
 
   return (
     <footer className="bg-[color:var(--sw-primary-dark)] text-white">
@@ -64,7 +44,7 @@ const Footer: React.FC = () => {
           </ul>
         </div>
 
-        {/* Contact + social */}
+        {/* Contact */}
         <div className="space-y-4">
           <h3 className="text-xl font-semibold text-white">Get in Touch</h3>
           <a
@@ -74,20 +54,6 @@ const Footer: React.FC = () => {
             <Mail className="w-5 h-5 flex-shrink-0" />
             savewatersavethearth@gmail.com
           </a>
-          <div className="flex gap-3 pt-2">
-            {socialLinks.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="bg-white/10 hover:bg-[color:var(--sw-accent)] p-2 rounded-full transition-colors"
-              >
-                <Icon className="w-5 h-5 text-white" />
-              </a>
-            ))}
-          </div>
         </div>
       </div>
 

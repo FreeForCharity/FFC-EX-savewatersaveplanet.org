@@ -13,10 +13,10 @@ interface MenuItem {
 
 const menuItems: MenuItem[] = [
   { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
+  { label: 'About Us', path: '/about' },
+  { label: 'Contact Us', path: '/contact' },
   { label: 'How to Make Your Own', path: '/how-to-make-your-own' },
   { label: 'Watering Your Tree', path: '/watering-your-tree' },
-  { label: 'Contact', path: '/contact' },
 ]
 
 const Header: React.FC = () => {
@@ -51,11 +51,6 @@ const Header: React.FC = () => {
             alt="Saving Water Saves the Planet"
             className={`transition-all duration-300 ${isScrolled ? 'h-10' : 'h-12'}`}
           />
-          <span className="hidden sm:inline-block font-semibold text-[color:var(--sw-primary-dark)] text-base leading-tight">
-            Saving Water
-            <br />
-            Saves the Planet
-          </span>
         </Link>
 
         {/* Desktop Menu */}

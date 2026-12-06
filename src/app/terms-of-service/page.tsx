@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/terms-of-service' },
   title: 'Terms of Service',
   description: 'Terms of Service for the Saving Water Saves the Planet website.',
 }
@@ -14,7 +15,7 @@ export default function TermsOfService() {
             Terms of Service
           </h1>
           <p className="text-sm text-[color:var(--sw-muted)]">
-            <em>Last updated: May 2026</em>
+            <em>Last updated: December 2026</em>
           </p>
         </div>
       </header>
@@ -41,8 +42,8 @@ export default function TermsOfService() {
 
         <h2>External links</h2>
         <p>
-          We link to product pages and social platforms for your convenience. Those sites have their
-          own terms and privacy policies.
+          We link to product pages, a Google Slides tutorial and a YouTube video for your
+          convenience. Those sites have their own terms and privacy policies.
         </p>
 
         <h2>Changes</h2>

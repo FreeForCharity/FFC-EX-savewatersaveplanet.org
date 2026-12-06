@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test'
-import { testConfig } from './test.config'
 
 /**
  * Social Links Tests
  *
- * Verify the footer contains the expected social media icons (Facebook, X, Instagram)
- * for savewatersaveplanet.org.
+ * The original savewatersaveplanet.org (WordPress) footer showed Facebook, X and
+ * Instagram icons that linked to "#": the project never published social accounts.
+ * The footer must not link to accounts that are not verifiably the project's.
  */
 
 test.describe('Footer Social Links', () => {
@@ -14,37 +14,11 @@ test.describe('Footer Social Links', () => {
     await expect(page.locator('footer a[href*="plus.google.com"]')).toHaveCount(0)
   })
 
-  test('should display Facebook, X, and Instagram social links', async ({ page }) => {
+  test('should not link to unverified social media accounts', async ({ page }) => {
     await page.goto('/')
-
-    const facebookLink = page.locator(`footer a[href*="${testConfig.socialLinks.facebook.url}"]`)
-    await expect(facebookLink).toBeVisible()
-    await expect(facebookLink).toHaveAttribute(
-      'aria-label',
-      testConfig.socialLinks.facebook.ariaLabel
+    const socialLinks = page.locator(
+      'footer a[href*="facebook.com"], footer a[href*="x.com"], footer a[href*="twitter.com"], footer a[href*="instagram.com"]'
     )
-
-    const twitterLink = page.locator(`footer a[href*="${testConfig.socialLinks.twitter.url}"]`)
-    await expect(twitterLink).toBeVisible()
-    await expect(twitterLink).toHaveAttribute(
-      'aria-label',
-      testConfig.socialLinks.twitter.ariaLabel
-    )
-
-    const instagramLink = page.locator(`footer a[href*="${testConfig.socialLinks.instagram.url}"]`)
-    await expect(instagramLink).toBeVisible()
-    await expect(instagramLink).toHaveAttribute(
-      'aria-label',
-      testConfig.socialLinks.instagram.ariaLabel
-    )
-  })
-
-  test('should have exactly 3 social media icons', async ({ page }) => {
-    await page.goto('/')
-
-    const socialMediaLinks = page.locator(
-      `footer a[aria-label="${testConfig.socialLinks.facebook.ariaLabel}"], footer a[aria-label="${testConfig.socialLinks.twitter.ariaLabel}"], footer a[aria-label="${testConfig.socialLinks.instagram.ariaLabel}"]`
-    )
-    await expect(socialMediaLinks).toHaveCount(3)
+    await expect(socialLinks).toHaveCount(0)
   })
 })

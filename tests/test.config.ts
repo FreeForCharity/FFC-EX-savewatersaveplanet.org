@@ -7,25 +7,6 @@
 
 export const testConfig = {
   /**
-   * Social Media Links Configuration
-   * Used in: tests/social-links.spec.ts
-   */
-  socialLinks: {
-    facebook: {
-      url: 'facebook.com/savewatersaveplanet',
-      ariaLabel: 'Facebook',
-    },
-    twitter: {
-      url: 'x.com/savewatersaveplanet',
-      ariaLabel: 'X (Twitter)',
-    },
-    instagram: {
-      url: 'instagram.com/savewatersaveplanet',
-      ariaLabel: 'Instagram',
-    },
-  },
-
-  /**
    * Copyright Configuration
    * Used in: tests/copyright.spec.ts
    */

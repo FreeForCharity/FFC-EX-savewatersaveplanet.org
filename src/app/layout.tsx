@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import Header from './../components/header'
 import Footer from './../components/footer'
-import { lato, faustina } from '@/lib/fonts'
+import { openSans, notoSerif, ibmPlexSans } from '@/lib/fonts'
 
 // Get basePath for GitHub Pages deployment
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0e7490',
+  themeColor: '#151f33',
 }
 
 export default function RootLayout({
@@ -80,7 +80,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={['antialiased', lato.variable, faustina.variable].join(' ')}
+        className={[
+          'antialiased',
+          openSans.variable,
+          notoSerif.variable,
+          ibmPlexSans.variable,
+        ].join(' ')}
         suppressHydrationWarning={true}
       >
         <a

@@ -7,6 +7,8 @@ import {
   Fauna_One,
   Montserrat,
   Cinzel,
+  Noto_Serif,
+  IBM_Plex_Sans,
 } from 'next/font/google'
 
 // Configure fonts with proper subsets and display strategy
@@ -64,4 +66,19 @@ export const cinzel = Cinzel({
   display: 'swap',
   variable: '--font-cinzel',
   weight: ['400', '500', '600', '700'],
+})
+
+// Fonts used by the original WordPress (Divi) design of savewatersaveplanet.org
+export const notoSerif = Noto_Serif({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-noto-serif',
+  weight: ['400', '700'],
+})
+
+export const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-ibm-plex-sans',
+  weight: ['400', '500', '600'],
 })
