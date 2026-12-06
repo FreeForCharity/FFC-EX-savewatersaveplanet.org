@@ -1,182 +1,229 @@
 import React from 'react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { assetPath } from '@/lib/assetPath'
-import { Wrench, ShoppingCart, AlertCircle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'How to Make Your Own',
   description:
-    'Step-by-step DIY guide for building a deep-watering pipe. Materials, tools, and full instructions to save up to 50% of irrigation water.',
+    'Step-by-Step Guide to Creating DIY Irrigation Pipes: materials, drill-bit sizes and all 14 steps.',
 }
 
-const materials = [
-  { name: '3-inch corrugated drain pipe', note: 'cut to your desired length' },
-  { name: 'Pipe cutter or hacksaw', note: '' },
-  { name: 'Drill', note: '' },
-  { name: 'Three drill-bit sizes', note: '1/16", 1/8", and 3/8"' },
-  { name: 'Permanent marker', note: 'for marking hole positions' },
-  { name: 'An empty Pringles can (with lid)', note: 'used as the bottom cap and removable top' },
-  { name: 'Construction adhesive', note: 'to attach the bottom cap' },
-  { name: 'Weed-protector landscape fabric', note: 'wraps the pipe to prevent clogging' },
-  { name: 'Scissors', note: '' },
-  { name: 'Rope or strong thread', note: 'to secure the fabric' },
-  { name: 'Garden gloves', note: '' },
-  { name: 'Shovel', note: '' },
-]
+// Text, links and layout carried over verbatim from the original WordPress page.
+const LOWES = {
+  pipe: 'https://www.lowes.com/pd/ADS-3-in-x-10-ft-Corrugated-Drain-Pipe/5004322807',
+  bit18:
+    'https://www.lowes.com/pd/DEWALT-1-8-in-x-6-in-Black-Oxide-Coated-Hss-Twist-Drill-Bit/3419826',
+  bit116:
+    'https://www.lowes.com/pd/DEWALT-2-Piece-1-16-in-x-Set-Black-Oxide-Coated-HSS-Twist-Drill-Bit/3422480',
+  bit38:
+    'https://www.lowes.com/pd/DEWALT-3-8-in-x-6-in-Black-Oxide-Coated-Hss-Twist-Drill-Bit/3419734',
+  adhesive:
+    'https://www.lowes.com/pd/LOCTITE-PL-Premium-3x-Brown-Polyurethane-Interior-Exterior-Construction-Adhesive-Actual-Net-Contents-10-fl-oz/1000194201',
+  weed: 'https://www.lowes.com/pd/Sta-Green-Basic-Landscape-Fabric-Common-3x-50-Actual-3-x-50/1002544118',
+}
+const SLIDES =
+  'https://docs.google.com/presentation/d/1TY7w8RVn4I185YxoWpWsCPsX4uqA-0a-eTIpar5TZ1o/edit?usp=sharing'
+
+const Ext: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-[color:var(--sw-primary)] hover:underline"
+  >
+    {children}
+  </a>
+)
 
 const HowToPage = () => {
   return (
-    <article className="pt-24 md:pt-28 pb-16">
-      <header className="sw-wave-bg py-12 md:py-16">
-        <div className="mx-auto px-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[color:var(--sw-primary)]/10 text-[color:var(--sw-primary-dark)] text-xs font-semibold uppercase tracking-wider mb-4">
-            <Wrench className="w-4 h-4" />
-            DIY Guide
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-[color:var(--sw-primary-dark)] mb-4">
-            How to Make Your Own Deep-Watering Pipe
+    <article className="pt-28 md:pt-32 pb-20 bg-white text-[15px] leading-[1.75]">
+      <div className="sw-container">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-10">
+          <h1 className="sw-heading-plex font-medium text-4xl md:text-5xl text-black leading-tight max-w-3xl">
+            Step-by-Step Guide to Creating DIY Irrigation Pipes
           </h1>
-          <p className="text-lg text-[color:var(--sw-muted)]">
-            A weekend project that can save up to 50% of the water you use on your trees. Costs
-            about $30 for a set of five pipes.
-          </p>
+          <a
+            href={SLIDES}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sw-heading-plex shrink-0 bg-[#1f4e6e] hover:bg-[color:var(--sw-navy)] text-white font-semibold text-sm px-8 py-4 rounded-full transition-colors"
+          >
+            View Google Slides
+            <br />
+            (general tutorial)
+          </a>
         </div>
-      </header>
 
-      <div className="mx-auto px-4 max-w-3xl mt-10 sw-prose">
-        <h2>How it works</h2>
-        <p>
-          The pipe is buried vertically next to a tree. You drill three sizes of holes along its
-          length:
-        </p>
-        <ul>
-          <li>
-            <strong>Smallest holes (1/16&quot;)</strong> near the bottom -- water seeps slowly to
-            the deepest roots.
-          </li>
-          <li>
-            <strong>Medium holes (1/8&quot;)</strong> in the middle -- supply the mid-depth roots.
-          </li>
-          <li>
-            <strong>Largest holes (3/8&quot;)</strong> near the top -- water reaches the upper roots
-            quickly.
-          </li>
-        </ul>
-        <p>
-          Because the water is delivered below the surface, almost none of it evaporates -- it all
-          goes to the tree. The deep roots, which are the most important for tree health, get
-          watered thoroughly.
-        </p>
-
-        <div className="my-8 rounded-xl overflow-hidden shadow-md">
+        <div className="grid md:grid-cols-2 gap-10 mb-16">
+          <div className="space-y-4">
+            <p>
+              Step 1. Based on the length of the roots of the tree in feet, or the preferred length
+              of the pipe you want, purchase the specific size from a hardware store called
+              Lowe&rsquo;s. <Ext href={LOWES.pipe}>Click this hyperlink to view the product</Ext>.
+              Since it is 10 feet, use a pipe cutter to the desired length. You can create up four
+              or five of these for each of your trees if you prefer it to be around 1.5 feet long.
+            </p>
+            <p>
+              Step 2. Once bought, use a drill that can create different sizes of holes in the pipe.
+              Make sure to use a marker before drilling the holes to mark the spot. Next few steps
+              describe where to place the holes.
+            </p>
+            <p>
+              Step 3. Grab a marker and mark 1 hole on the lowest point of the pipe. Make another
+              one directly on the other half of the pipe, so that the two holes are aligned and
+              proportionate. This is created for drainage for the remaining water after irrigation.
+            </p>
+            <p>
+              Step 4. Using a ruler, measure 1.5 inches up, and mark 1 hole there. Around that same
+              height, measure 3 other holes around it, as equally spaced as possible. Keep repeating
+              this until you reach the holes made in step 5.
+            </p>
+            <p>
+              Step 5. Draw a huge hole 3 inches down from the top of the pipe, and one on the
+              opposite side directly across of it, just like the 2 small holes near the bottom.
+            </p>
+            <p>
+              Step 6. Lastly, draw a circle to a even bigger size and you can put it anywhere near
+              the top, wherever you prefer. This hole will be used for the water pipe, because you
+              will enter the water pipe through this hole, to fill the whole drainage pipe with
+              water.
+            </p>
+            <p>
+              Step 7. Now drill the holes made in Step 3 with the smallest drill size bit, and use
+              this same size for Step 4.
+            </p>
+            <p>
+              Step 8. Change the drill bit to a bigger size, and drill the two holes that were
+              create in Step 5.
+            </p>
+            <p>
+              Step 9. Lastly, change the drill bit to a even bigger size and drill this one hole
+              anywhere near the top, where you first marked it in Step 6.
+            </p>
+          </div>
           <img
-            src={assetPath('/Images/savewatersaveplanet/pipe-diagram.png')}
-            alt="Diagram showing the deep-watering pipe and how holes of different sizes deliver water to different root depths."
+            src={assetPath('/Images/savewatersaveplanet/how-to-1.jpeg')}
+            alt="Drilled drainage pipe standing upright in the grass"
+            width={993}
+            height={1178}
             className="w-full h-auto"
           />
         </div>
 
-        <h2>Materials and tools</h2>
-        <p>Everything you need is available at a hardware store like Lowe&apos;s or Home Depot.</p>
-        <div className="not-prose my-6 bg-[color:var(--sw-paper-alt)] rounded-xl p-5 border border-[color:var(--sw-primary)]/15">
-          <div className="flex items-center gap-2 mb-3 text-[color:var(--sw-primary-dark)] font-semibold">
-            <ShoppingCart className="w-5 h-5" />
-            Shopping list
-          </div>
-          <ul className="space-y-1 text-sm">
-            {materials.map((m) => (
-              <li key={m.name} className="flex flex-wrap gap-x-2">
-                <span className="font-semibold text-[color:var(--sw-ink)]">{m.name}</span>
-                {m.note && <span className="text-[color:var(--sw-muted)]">-- {m.note}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <h2>Step-by-step instructions</h2>
-
-        <h3>Step 1 -- Cut the pipe</h3>
-        <p>
-          Use a pipe cutter or hacksaw to cut the corrugated drain pipe to your desired length. A
-          length of 2-3 feet works well for most yards.
-        </p>
-
-        <h3>Step 2 -- Mark and drill the holes</h3>
-        <p>
-          Using your marker, mark hole positions in three zones along the pipe. Drill the smallest
-          holes (1/16&quot;) near the bottom, the medium holes (1/8&quot;) in the middle, and the
-          largest holes (3/8&quot;) near the top. Wear gloves and safety glasses.
-        </p>
-        <p className="text-sm text-[color:var(--sw-muted)]">
-          <em>
-            Tip: if you accidentally drill a hole in the wrong place, you can simply flip the pipe
-            upside down -- the design is forgiving.
-          </em>
-        </p>
-
-        <h3>Step 3 -- Cap the bottom with a Pringles lid</h3>
-        <p>
-          Use construction adhesive to glue the bottom of an empty Pringles can to the bottom of the
-          pipe. This stops dirt from getting in and keeps water flowing out through the holes
-          instead. Let the adhesive cure as the label says.
-        </p>
-
-        <div className="my-6 grid grid-cols-2 gap-3">
-          <img
-            src={assetPath('/Images/savewatersaveplanet/how-to-1.jpeg')}
-            alt="Drilling holes into the corrugated drain pipe."
-            className="w-full rounded-xl shadow-sm"
-          />
+        <div className="grid md:grid-cols-2 gap-10 mb-16">
           <img
             src={assetPath('/Images/savewatersaveplanet/how-to-2.jpeg')}
-            alt="Pipe being prepared with cap and weed fabric."
-            className="w-full rounded-xl shadow-sm"
+            alt="Pipe with a drilled top hole placed in a dug hole next to a shovel"
+            width={816}
+            height={1138}
+            className="w-full h-auto order-2 md:order-1"
           />
+          <div className="space-y-4 order-1 md:order-2">
+            <p>
+              Step 10. Now that your pipe has all the necessary holes, use Construction Adhesive
+              Glue to glue a lid to the bottom of the pipe. We used a lid from a Pringles can, but
+              you can try finding another reusable can that fits the pipe. Glue it carefully with
+              gloves and wait around 24 hours to make sure that the it&rsquo;s solidified.
+            </p>
+            <p>
+              Step 11. Grab Weed Protector Cloth, and use scissors to cut enough from it that it
+              wraps all around the pipe and then some more. This helps prevent rocks and other small
+              pebbles from lodging into the holes and blocking it. Use a small rope or thread to tie
+              the cloth around the pipe and cut just enough cloth from the top so that you can still
+              access the top hole.
+            </p>
+            <p>
+              Step 12. Use the Pringles Can and cut slices from the top, so that it&rsquo;s equally
+              cut into eighths. Then try to bend and fold it all together so that it can fit on the
+              top of the pipe. This will serve as a lid so that you can check the inside of the pipe
+              and also mix fertilizer if you want.
+            </p>
+            <p>
+              Step 13. Use a shovel, and start to dig a long hole next to the tree you want to use
+              the irrigation system for. Once it is deep enough, place the pipe in the middle, fill
+              the hole back up again, and fit the Pringles can on the top of the pipe.
+            </p>
+            <p>
+              Step 14. Make sure the top hole is visible from above ground and place your water pipe
+              inside the top hole so that pipe can irrigate water. Now you&rsquo;re done, but make
+              sure to watch our youtube video to understand the procedure thoroughly.
+            </p>
+          </div>
         </div>
 
-        <h3>Step 4 -- Wrap with weed-protector fabric</h3>
-        <p>
-          Cut a piece of landscape weed-protector fabric large enough to wrap the entire pipe. The
-          fabric keeps roots and soil from clogging the holes while still letting water through.
-          Secure the fabric in place with rope or strong thread.
-        </p>
-
-        <h3>Step 5 -- Make a removable lid</h3>
-        <p>
-          Cut the Pringles can&apos;s plastic top so it sits snugly on top of the pipe as a
-          removable lid. This keeps debris out between waterings and lets you top the pipe up
-          easily.
-        </p>
-
-        <h3>Step 6 -- Install it next to your tree</h3>
-        <p>
-          Use a shovel to dig a vertical hole next to your tree, roughly the depth of the pipe.
-          Slide the pipe in so the top sits just at or slightly above ground level. Backfill around
-          the pipe and tamp the soil. To water, pour water (or insert a hose) into the top opening.
-        </p>
-
-        <div className="not-prose my-6 bg-[color:var(--sw-sand)]/40 border border-[color:var(--sw-sand)] rounded-xl p-5 flex gap-3">
-          <AlertCircle className="w-6 h-6 text-[color:var(--sw-primary-dark)] flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-[color:var(--sw-ink)]">
-            <strong>A small mistake won&apos;t ruin your pipe.</strong> If a hole is in the wrong
-            spot, flip the pipe. If you make one bad cut, keep going -- it still works. This project
-            is meant to be approachable.
-          </p>
+        <div className="grid md:grid-cols-3 gap-10 mb-16">
+          <div>
+            <h2 className="font-[family-name:var(--font-open-sans)] text-2xl leading-snug mb-6">
+              Why are the sizes of the holes smaller near the bottom of the pipe?
+            </h2>
+            <p>
+              This is specifically designed to water the lower roots of the trees for a longer
+              period of time compared to the higher parts of it. This might be a slightly difficult
+              concept, but since the holes are smaller, the amount of water than can flow through it
+              will be at a slower rate than the bigger holes which already quickly had water pass
+              through them. In other words, the deep roots will be watered more thoroughly, since
+              that&rsquo;s the most important part of the tree to water. Additionally, this water
+              cannot be evaporated or lost in the soil either because of how deep it irrigates the
+              plant.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-[family-name:var(--font-open-sans)] text-2xl leading-snug mb-6">
+              Which drill bit sizes should I use since there are many different definitions of small
+              and big sizes?
+            </h2>
+            <p>
+              The pictures show a general idea of the holes, but the ones that we used are from Home
+              Depot. Remember, that the sizes are just a general assumption, the exact sizes can be
+              different, it does not have to be specific. For Step 3, the smallest drill bit size
+              used is 1/16 drill bit. For Step 5, the slightly bigger hole is 1/8, and these first
+              two sizes can be found at this link if you do not own these drill bit sizes or any
+              sizes close to them. The biggest size at the end of Step 5 that we used is 3/8.
+            </p>
+          </div>
+          <div>
+            <h2 className="font-[family-name:var(--font-open-sans)] text-2xl leading-snug mb-6">
+              What if I make a mistake and accidently start with a bigger size instead?
+            </h2>
+            <p>
+              Since these directions are extremely specific, there is little room for mistake.
+              However, depending on the slip-up, you can flip the pipe upside down and drill small
+              holes on the bottom of it and continue with the directions. If the mistake was only
+              one hole, you can continue with the process because one wrong sized hole won&rsquo;t
+              mess up the whole irrigation pipe.
+            </p>
+          </div>
         </div>
 
-        <h2>Next step: water your tree</h2>
-        <p>
-          Now that you&apos;ve built your pipe, head over to the watering guide to figure out how
-          many gallons your tree needs based on its size.
-        </p>
-        <div className="not-prose mt-6">
-          <Link
-            href="/watering-your-tree"
-            className="inline-flex items-center gap-2 bg-[color:var(--sw-leaf)] hover:bg-[color:var(--sw-leaf)]/90 text-white font-semibold px-5 py-3 rounded-lg shadow-md transition-colors"
-          >
-            See the watering guide
-          </Link>
+        <div className="max-w-xl">
+          <h2 className="font-[family-name:var(--font-open-sans)] font-bold underline text-base text-black text-center mb-4">
+            Materials Used
+          </h2>
+          <ul className="list-disc pl-6 space-y-1">
+            <li>
+              <Ext href={LOWES.pipe}>Pipe</Ext>
+            </li>
+            <li>Pipecutter</li>
+            <li>
+              3 drill bit sizes: <Ext href={LOWES.bit18}>1/8</Ext>,{' '}
+              <Ext href={LOWES.bit116}>1/16</Ext>, <Ext href={LOWES.bit38}>3/8</Ext> &nbsp;*sizes
+              may vary depending on preferences
+            </li>
+            <li>Drill</li>
+            <li>A marker</li>
+            <li>A Pringles can (with the lid)</li>
+            <li>Gloves</li>
+            <li>
+              <Ext href={LOWES.adhesive}>Construction Adhesive</Ext>
+            </li>
+            <li>
+              <Ext href={LOWES.weed}>Weed Protector</Ext>
+            </li>
+            <li>Scissors</li>
+            <li>Thread/rope/yarn</li>
+            <li>Shovel</li>
+          </ul>
         </div>
       </div>
     </article>

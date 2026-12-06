@@ -2,16 +2,22 @@
 @import 'tailwindcss';
 
 :root {
-  /* Brand tokens -- saving water saves planet (blue-teal palette) */
-  --sw-primary: #0e7490; /* deep teal */
-  --sw-primary-dark: #075063;
-  --sw-accent: #0ea5e9; /* sky blue */
-  --sw-leaf: #16a34a; /* girl-scout / nature green */
-  --sw-sand: #fef9c3; /* soft sand highlight */
-  --sw-ink: #0f172a;
-  --sw-muted: #475569;
+  /* Brand tokens -- carried over from the original WordPress (Divi) site */
+  --sw-navy: #151f33; /* dark band behind About Me / Get In Touch */
+  --sw-slate: #52637c; /* photo-credit bar and SUBMIT button */
+  --sw-orange: #f5b74e; /* short rule under every section heading */
+  --sw-link: #2ea3f2; /* Divi link blue */
+  --sw-heading: #333333;
+  --sw-text: #666666;
+  --sw-primary: #1a6fa8; /* accessible link blue on white */
+  --sw-primary-dark: #151f33;
+  --sw-accent: #2ea3f2;
+  --sw-leaf: #16a34a;
+  --sw-sand: #f5b74e;
+  --sw-ink: #333333;
+  --sw-muted: #555555;
   --sw-paper: #ffffff;
-  --sw-paper-alt: #f0f9ff; /* very pale sky */
+  --sw-paper-alt: #f4f5f7;
 
   /* Layout */
   --sw-container: 1120px;
@@ -37,21 +43,43 @@ body {
   --radius-xl: var(--sw-radius-xl);
   --container: var(--sw-container);
 
-  --font-serif-display: var(--font-faustina);
-  --font-serif: var(--font-fauna-one);
-  --font-sans: var(--font-lato);
+  --font-serif-display: var(--font-noto-serif);
+  --font-serif: var(--font-noto-serif);
+  --font-sans: var(--font-open-sans);
 }
 
-body {
-  font-family: var(--font-lato), system-ui, sans-serif;
-  background: var(--color-paper);
-  color: var(--color-ink);
+@layer base {
+  body {
+    font-family: var(--font-open-sans), Arial, sans-serif;
+    background: var(--color-paper);
+    color: var(--sw-text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-noto-serif), Georgia, serif;
+    color: var(--sw-heading);
+    font-weight: 400;
+  }
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-faustina), Georgia, serif;
+/* Section heading with the short orange rule used throughout the original site */
+.sw-heading {
+  font-family: var(--font-noto-serif), Georgia, serif;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  line-height: 1.2;
+}
+.sw-heading::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin-top: 1.75rem;
+  background: var(--sw-orange);
+}
+.sw-heading-plex {
+  font-family: var(--font-ibm-plex-sans), Arial, sans-serif;
 }
 
 /* Screen reader only utility class for accessibility */

@@ -2,69 +2,39 @@ import React from 'react'
 import { assetPath } from '@/lib/assetPath'
 
 const galleryImages = [
-  {
-    src: '/Images/savewatersaveplanet/gallery-1.webp',
-    alt: 'Deep-watering pipe installed in soil.',
-  },
-  {
-    src: '/Images/savewatersaveplanet/gallery-2.webp',
-    alt: 'Close-up of the finished pipe assembly.',
-  },
-  {
-    src: '/Images/savewatersaveplanet/gallery-3.webp',
-    alt: 'Tree being watered through a deep-watering pipe.',
-  },
-  {
-    src: '/Images/savewatersaveplanet/gallery-4.webp',
-    alt: 'Pipe with drilled holes prepared for installation.',
-  },
-  {
-    src: '/Images/savewatersaveplanet/gallery-5.webp',
-    alt: 'Wrapped pipe with weed-protection fabric.',
-  },
-  {
-    src: '/Images/savewatersaveplanet/gallery-6.webp',
-    alt: 'Pipe installed at the base of a young tree.',
-  },
-  {
-    src: '/Images/savewatersaveplanet/gallery-7.webp',
-    alt: 'Pipe lid with removable top in place.',
-  },
-  { src: '/Images/savewatersaveplanet/gallery-8.webp', alt: 'Pipe ready for the next watering.' },
-  {
-    src: '/Images/savewatersaveplanet/gallery-9.webp',
-    alt: 'Finished installation viewed from above.',
-  },
+  { src: 'gallery-1.webp', alt: 'Deep-watering pipe installed in soil.' },
+  { src: 'gallery-2.webp', alt: 'Finished pipe installed near a fence.' },
+  { src: 'gallery-3.webp', alt: 'Pipe lid among rocks at the base of a tree.' },
+  { src: 'gallery-4.webp', alt: 'Pipe installed beside a drip line in a planting bed.' },
+  { src: 'gallery-5.webp', alt: 'Pipe installed in a shady garden bed.' },
+  { src: 'gallery-6.webp', alt: 'Pipe installed under an orange tree.' },
+  { src: 'gallery-7.webp', alt: 'Pipe ready for installation.' },
+  { src: 'gallery-8.webp', alt: 'Pipe installed in a rock bed.' },
+  { src: 'gallery-9.webp', alt: 'Pipe installed among river rocks.' },
 ]
 
 const Gallery: React.FC = () => {
   return (
     <section id="gallery" className="py-16 md:py-20 bg-white">
       <div className="sw-container">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-3xl md:text-4xl font-bold text-[color:var(--sw-primary-dark)] mb-3">
-            See the Pipes in Action
-          </h2>
-          <p className="text-base text-[color:var(--sw-muted)]">
-            Photos from real installations -- the same design you can build at home.
+        <div className="text-center mb-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#2b5c82] mb-4">
+            Pipes that homeowners have already installed
           </p>
+          <h2 className="sw-heading-plex text-3xl md:text-[46px] text-black leading-tight">
+            Deep Water Pipe Irrigation Gallery
+          </h2>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
+        <div className="columns-1 sm:columns-2 md:columns-3 gap-10 [&>*]:mb-6">
           {galleryImages.map((img) => (
-            <div
+            <img
               key={img.src}
-              className="aspect-square overflow-hidden rounded-xl shadow-sm hover:shadow-md transition-shadow sw-gallery-cell"
-            >
-              <img
-                src={assetPath(img.src)}
-                alt={img.alt}
-                loading="lazy"
-                width={400}
-                height={400}
-                decoding="async"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-              />
-            </div>
+              src={assetPath(`/Images/savewatersaveplanet/${img.src}`)}
+              alt={img.alt}
+              loading="lazy"
+              decoding="async"
+              className="w-full rounded break-inside-avoid"
+            />
           ))}
         </div>
       </div>
