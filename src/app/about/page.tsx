@@ -2,6 +2,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/about' },
   title: 'About Us',
   description:
     'About the Saving Water Saves the Planet project -- a Girl Scout Gold Award initiative teaching homeowners to save water with DIY deep-watering pipes.',

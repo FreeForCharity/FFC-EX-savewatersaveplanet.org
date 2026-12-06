@@ -21,20 +21,27 @@ const Gallery: React.FC = () => {
           <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#2b5c82] mb-4">
             Pipes that homeowners have already installed
           </p>
-          <h2 className="sw-heading-plex text-3xl md:text-[46px] text-black leading-tight">
+          <h2 className="sw-heading-plex font-medium text-3xl md:text-[46px] text-black leading-tight">
             Deep Water Pipe Irrigation Gallery
           </h2>
         </div>
         <div className="columns-1 sm:columns-2 md:columns-3 gap-10 [&>*]:mb-6">
           {galleryImages.map((img) => (
-            <img
+            <a
               key={img.src}
-              src={assetPath(`/Images/savewatersaveplanet/${img.src}`)}
-              alt={img.alt}
-              loading="lazy"
-              decoding="async"
-              className="w-full rounded break-inside-avoid"
-            />
+              href={assetPath(`/Images/savewatersaveplanet/${img.src}`)}
+              target="_blank"
+              rel="noopener"
+              className="block break-inside-avoid"
+            >
+              <img
+                src={assetPath(`/Images/savewatersaveplanet/${img.src}`)}
+                alt={img.alt}
+                loading="lazy"
+                decoding="async"
+                className="w-full rounded"
+              />
+            </a>
           ))}
         </div>
       </div>

@@ -2,6 +2,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/contact' },
   title: 'Contact Us',
   description: 'Get in touch with the Saving Water Saves the Planet project.',
 }

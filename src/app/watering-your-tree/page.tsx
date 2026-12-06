@@ -2,6 +2,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/watering-your-tree' },
   title: 'Watering Your Tree',
   description:
     'How much water does your tree need? About 10 gallons for every inch of trunk diameter, measured as DBH.',

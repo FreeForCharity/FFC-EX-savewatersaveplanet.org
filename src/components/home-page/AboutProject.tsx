@@ -26,7 +26,7 @@ const AboutProject: React.FC = () => {
       id="about-the-project"
       className="pt-24 pb-40 md:pb-56"
       style={{
-        backgroundImage: `linear-gradient(rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.55) 35%, rgba(21, 31, 51, 0.6) 75%, rgb(21, 31, 51) 100%), url(${assetPath('/Images/savewatersaveplanet/about-project-mountains.webp')})`,
+        backgroundImage: `linear-gradient(rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.15) 50%, rgb(21, 31, 51) 100%), url(${assetPath('/Images/savewatersaveplanet/about-project-mountains.webp')})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center bottom',
       }}
@@ -37,7 +37,7 @@ const AboutProject: React.FC = () => {
           {cards.map((c) => (
             <div
               key={c.title}
-              className="bg-white/85 backdrop-blur-sm border-l-2 border-t-2 border-[#e8e3c9] rounded-tl-lg p-5"
+              className="border-l-2 border-t-2 border-[#e8e3c9] rounded-tl-lg p-5 bg-white/75 backdrop-blur-[2px]"
             >
               <h3 className="font-[family-name:var(--font-open-sans)] font-bold uppercase tracking-wider text-sm text-[#222] mb-3">
                 {c.title}

@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { assetPath } from '@/lib/assetPath'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/how-to-make-your-own' },
   title: 'How to Make Your Own',
   description:
     'Step-by-Step Guide to Creating DIY Irrigation Pipes: materials, drill-bit sizes and all 14 steps.',

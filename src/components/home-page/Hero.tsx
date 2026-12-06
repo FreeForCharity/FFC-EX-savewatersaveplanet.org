@@ -8,7 +8,7 @@ const Hero: React.FC = () => {
       id="hero"
       className="relative flex items-center justify-center text-center text-white min-h-[540px] md:min-h-[600px] pt-28 pb-12 px-4"
       style={{
-        backgroundImage: `linear-gradient(rgba(165, 206, 199, 0.35) 20%, rgba(21, 31, 51, 0.95) 100%), url(${assetPath('/Images/savewatersaveplanet/hero-orange-tree.webp')})`,
+        backgroundImage: `linear-gradient(rgba(165, 206, 199, 0.6) 20%, rgba(21, 31, 51, 0.95) 100%), url(${assetPath('/Images/savewatersaveplanet/hero-orange-tree.webp')})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
