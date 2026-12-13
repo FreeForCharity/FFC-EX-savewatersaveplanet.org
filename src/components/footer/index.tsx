@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Mail, Heart } from 'lucide-react'
 import { DONATE_URL, CONTACT_EMAIL } from '@/lib/donate'
 import { openCookieSettings } from '@/lib/consent'
+import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 
 const policyLinks = [
   { name: 'Privacy Policy', href: '/privacy-policy' },
@@ -109,6 +110,21 @@ const Footer: React.FC = () => {
           >
             Free For Charity
           </Link>
+          {manageThisSiteHref() && (
+            <>
+              {' | '}
+              {/* FFC footer standard: "Manage this site" goes to this site's own
+                  repository README, which explains how the charity's team edits
+                  the site. Keep it when customizing. */}
+              <a
+                href={manageThisSiteHref() ?? undefined}
+                rel="noopener"
+                className="underline hover:text-[color:var(--sw-sand)]"
+              >
+                {MANAGE_THIS_SITE_TEXT}
+              </a>
+            </>
+          )}
           .
         </p>
       </div>
